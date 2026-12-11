@@ -50,7 +50,7 @@ firebaseCrashlytics = "3.0.8"
 
 strikt = "0.35.1"
 timber = "5.0.1"
-ktlint = "14.2.0"
+ktlint = "15.0.0"
 
 # Testing
 turbine = "1.2.1"
