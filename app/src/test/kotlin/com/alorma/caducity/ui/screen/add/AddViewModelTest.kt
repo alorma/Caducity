@@ -480,7 +480,7 @@ class AddViewModelTest {
       val itemId = added.itemIds.first()
       val results = ScreenResults()
       val vm = viewModel(itemId = itemId, results = results)
-      vm.await { it.isEditing && it.date != null }
+      vm.await { it.isEditing && it.date != null && it.categories.isNotEmpty() }
 
       vm.navigationSideEffects.test {
         vm.onDeleteClick()
@@ -503,7 +503,7 @@ class AddViewModelTest {
       val added = addProduct.add("Milk", "dairy", inDays(5), 2, false).getOrThrow()
       val itemId = added.itemIds.first()
       val vm = viewModel(itemId = itemId)
-      vm.await { it.isEditing && it.date != null }
+      vm.await { it.isEditing && it.date != null && it.categories.isNotEmpty() }
 
       expectThat(vm.state.value.name).isEqualTo("Milk")
       expectThat(vm.state.value.categoryId).isEqualTo("dairy")
@@ -530,7 +530,7 @@ class AddViewModelTest {
       category("dairy")
       val added = addProduct.add("Milk", "dairy", inDays(5), 1, false).getOrThrow()
       val vm = viewModel(itemId = added.itemIds.single())
-      vm.await { it.isEditing && it.date != null }
+      vm.await { it.isEditing && it.date != null && it.categories.isNotEmpty() }
       vm.onNameChange("Oat milk")
 
       vm.navigationSideEffects.test {
@@ -662,7 +662,7 @@ class AddViewModelTest {
       category("dairy")
       val added = addProduct.add("Milk", "dairy", inDays(5), 2, false).getOrThrow()
       val vm = viewModel(itemId = added.itemIds.first())
-      vm.await { it.isEditing && it.date != null }
+      vm.await { it.isEditing && it.date != null && it.categories.isNotEmpty() }
       expectThat(vm.state.value.canFreeze).isEqualTo(true)
 
       vm.onCanFreezeChange(false)
@@ -681,7 +681,7 @@ class AddViewModelTest {
       category("dairy")
       val added = addProduct.add("Milk", "dairy", inDays(5), 1, false).getOrThrow()
       val vm = viewModel(itemId = added.itemIds.single())
-      vm.await { it.isEditing && it.date != null }
+      vm.await { it.isEditing && it.date != null && it.categories.isNotEmpty() }
 
       vm.onNameChange("Oat milk")
       vm.onCanFreezeChange(false)
