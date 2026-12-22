@@ -36,7 +36,7 @@ material3 = "1.6.0-alpha03"
 constraintlayout-compose = "1.1.2"
 
 kotlinx-serialization = "1.13.0"
-kotlinx-datetime = "0.8.0"
+kotlinx-datetime = "0.9.0"
 kotlinx-collections-immutable = "0.5.2"
 multiplatform-settings = "1.3.0"
 room = "2.8.5"
