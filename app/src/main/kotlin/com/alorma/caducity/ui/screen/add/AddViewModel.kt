@@ -37,6 +37,7 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.number
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 
@@ -440,7 +441,7 @@ class AddViewModel(
   }
 
   private fun setDate(date: LocalDate) {
-    val digits = "%02d%02d%04d".format(date.dayOfMonth, date.monthNumber, date.year)
+    val digits = "%02d%02d%04d".format(date.day, date.month.number, date.year)
     setDigits(digits)
   }
 
@@ -455,7 +456,7 @@ class AddViewModel(
     if (dateTouched) return this
     val days = categories.firstOrNull { it.id == categoryId }?.usualDurationDays
     val suggested = days?.let { today.plus(DatePeriod(days = it)) }
-    val digits = suggested?.let { "%02d%02d%04d".format(it.dayOfMonth, it.monthNumber, it.year) }.orEmpty()
+    val digits = suggested?.let { "%02d%02d%04d".format(it.day, it.month.number, it.year) }.orEmpty()
     return copy(dateDigits = digits, date = suggested, suggestedDurationDays = days)
   }
 }

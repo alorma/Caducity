@@ -49,6 +49,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.number
 import kotlinx.datetime.plus
 import org.junit.After
 import org.junit.Before
@@ -169,7 +170,7 @@ class AddViewModelTest {
   ) {
     onNameChange(name)
     onCategorySelect(categoryId)
-    onDateTextChange(inDays(days).let { "%02d%02d%04d".format(it.dayOfMonth, it.monthNumber, it.year) })
+    onDateTextChange(inDays(days).let { "%02d%02d%04d".format(it.day, it.month.number, it.year) })
   }
 
   @Test
